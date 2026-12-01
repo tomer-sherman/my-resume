@@ -48,14 +48,6 @@ function fontFaceCss(): string {
         .join('\n');
 }
 
-/** The site's profile picture (`basics.image` in public/), inlined as a data: URL. */
-function photoDataUrl(): string {
-    const file = resume.basics.image;
-    const ext = file.split('.').pop()?.toLowerCase();
-    const mime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
-    return `data:${mime};base64,${readFileSync(join(here, '..', 'public', file)).toString('base64')}`;
-}
-
 async function launchBrowser(): Promise<Browser> {
     try {
         return await puppeteer.launch({ channel: 'chrome' }); // the locally installed Chrome
@@ -78,7 +70,6 @@ function inspectPdf(pdf: Buffer) {
 }
 
 const styles = `${fontFaceCss()}\n${readFileSync(join(here, 'template.css'), 'utf8')}`;
-const photo = photoDataUrl();
 const contentWidthPx = Math.round((A4_MM.width - MARGIN_MM.left - MARGIN_MM.right) * PX_PER_MM);
 const contentHeightPx = (A4_MM.height - MARGIN_MM.top - MARGIN_MM.bottom) * PX_PER_MM;
 const problems: string[] = [];
@@ -86,7 +77,7 @@ const problems: string[] = [];
 const browser = await launchBrowser();
 try {
     for (const { copy, file } of JOBS) {
-        const html = renderHtml(copy, styles, photo);
+        const html = renderHtml(copy, styles);
         if (process.argv.includes('--html')) {
             const htmlPath = join(tmpdir(), file.replace(/\.pdf$/, '.html'));
             writeFileSync(htmlPath, html);

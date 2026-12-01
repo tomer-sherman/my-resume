@@ -24,14 +24,14 @@ export const he: PdfCopy = {
     },
 
     summary:
-        'מפתח Full Stack שמתחיל מהארכיטקטורה: ממפה קודם את זרימת הנתונים, ואז בונה בשכבות – צד לקוח, API ומסד נתונים – ומשלב AI במערכות באמצעות RAG, שרתי MCP וסוכנים. עובד עם React, TypeScript, Node.js, MySQL ו-MongoDB.',
+        'מפתח Full Stack (React, TypeScript, Node.js, MongoDB, MySQL), בוגר John Bryce. בונה REST APIs בשכבות ומשלב בהם AI כסוכנים וככלי MCP. קצין קרבי לשעבר.',
 
     skills: [
-        { label: 'Frontend', items: ['React', 'TypeScript', 'JavaScript', 'Redux', 'React Hook Form', 'Vite', 'HTML/CSS'] },
-        { label: 'Backend', items: ['Node.js', 'Express', 'REST APIs', 'Zod', 'JWT', 'Firebase Auth'] },
-        { label: 'מסדי נתונים', items: ['MySQL', 'MongoDB', 'Mongoose'] },
-        { label: 'AI וסוכנים', items: ['RAG', 'MCP servers', 'AI agents', 'OpenAI API', 'n8n', 'Prompt engineering'] },
-        { label: 'DevOps וכלים', items:['Docker', 'Git', 'GitHub', 'GitHub Pages', 'Firebase', 'ngrok', 'Postman'] },
+        { label: 'Frontend', items: ['React', 'TypeScript', 'Redux', 'JavaScript', 'HTML', 'CSS'] },
+        { label: 'Backend', items: ['Node.js', 'Express', 'REST APIs', 'Zod', 'JWT', 'Python', 'FastAPI'] },
+        { label: 'מסדי נתונים', items: ['MongoDB', 'Mongoose', 'MySQL', 'SQLAlchemy'] },
+        { label: 'AI', items: ['AI Agents', 'MCP', 'RAG', 'OpenAI API', 'LangChain', 'Claude Code'] },
+        { label: 'כלים', items: ['Docker', 'Git', 'GitHub', 'Firebase', 'Vercel'] },
     ],
 
     languages: { label: 'שפות', items: ['עברית (שוטפת)', 'אנגלית (ברמה גבוהה)', 'רוסית (בסיסית)'] },
@@ -40,42 +40,34 @@ export const he: PdfCopy = {
 
     projects: [
         {
-            id: 'crypto-tracker',
-            description: 'מעקב אחר מחירי קריפטו בזמן אמת, עם caching חכם וניהול state גלובלי',
-            bullets: [
-                'בניתי מנגנון caching חכם: 2 קריאות API בטעינה, polling כל דקה ואפס קריאות בפעולות משתמש',
-                'תכננתי ניהול state גלובלי עם Redux: כל קריאת נתונים מגיעה מה-store ולא מה-API',
-            ],
-        },
-        {
-            id: 'simple-url-scraper',
-            description: 'ספריית scraping לכתובות URL, שפורסמה כחבילת npm',
-            bullets: [
-                'בניתי ממשק פשוט שסוכני AI יכולים להפעיל: מקבל URL ומחזיר את ה-metadata, ה-headers והקישורים שלו',
-            ],
-        },
-        {
             id: 'vacation-tracker',
-            description: 'אפליקציית Express עם CRUD לאדמין והמלצות AI לכל יעד',
+            description: 'אפליקציית Full Stack לניהול חופשות עם הרשאות משתמש/אדמין והמלצות AI לכל יעד',
             bullets: [
-                'בניתי מנגנון הרשאות לפי תפקיד (משתמש ואדמין) עם שרשרת middlewares שמגבילה פעולות CRUD לאדמין בלבד',
-                'חשפתי שאילתות DB ככלי MCP באמצעות express-mcp-handler, ושכבת ה-AI מחזירה JSON מובנה לכל יעד',
+                'הרשאות לפי תפקיד (משתמש/אדמין) עם שרשרת middlewares ב-Express; נתיבי ה-CRUD של החופשות פתוחים לאדמין בלבד',
+                'בניתי שרת MCP שחושף שאילתות DB ככלים, כך שה-AI מחזיר המלצות כ-JSON מובנה לכל יעד',
             ],
         },
         {
-            id: 'freelance-price-proposal',
-            description: 'כלי מסוג Claude skill שהופך הערות גולמיות של פרילנסר להצעת מחיר',
+            id: 'crypto-tracker',
+            description: 'מעקב אחר מחירי קריפטו בזמן אמת, עם caching חכם והמלצות קנייה מבוססות AI',
             bullets: [
-                'תכננתי אותו להפיק הצעה מוכנה לשליחה ללקוח, ולצידה רשימה פרטית של מה שהפרילנסר שכח לציין',
-                'בניתי אותו על בסיס הצעות מחיר אמיתיות שנאספו מפרילנסרים פעילים, והוא מתאים לכל שפה ולכל מקצוע',
+                'נתקלתי בשגיאות 429, קראתי את התיעוד של CoinGecko וגיליתי שה-endpoint מתעדכן רק כל כמה דקות; תכננתי מחדש את שליפת הנתונים: 2 קריאות בטעינה, קריאה אחת בדקה ואפס קריאות בפעולות משתמש',
+                'הוספתי המלצת קנייה מבוססת AI לכל מטבע דרך endpoint ב-Node/Express, כך שמפתח ה-API נשאר בשרת',
             ],
         },
         {
             id: 'bax',
-            description: 'תוסף Chrome שקורא את הדף הפתוח ועונה על שאלות לגביו',
+            description: 'תוסף AI ל-Chrome שקורא את הדף הפתוח ועונה על שאלות לגביו',
             bullets: [
-                'בניתי scraper מבוסס Cheerio שמסנן סקריפטים, ניווט, פרסומות ובאנרי cookies, והופך את הדף לשורות ממוספרות',
-                'כתבתי בעצמי את לולאת הסוכן, בלי createAgent של LangChain, עם שני כלים: skim_page ו-read_lines',
+                'סקרייפר Cheerio שמנקה סקריפטים, ניווט, פרסומות ובאנרים של עוגיות, וממיר את הדף לשורות markdown ממוספרות',
+                'כתבתי בעצמי את לולאת הסוכן (בלי createAgent) עם שני כלים, skim_page ו-read_lines: הוא סורק קודם, ואז קורא רק את השורות שהוא צריך',
+            ],
+        },
+        {
+            id: 'macro-tracker',
+            description: 'מעקב תזונה אישי (בפיתוח): רישום ארוחות עם AI, מאקרו וסטטיסטיקות צריכה לאורך זמן',
+            bullets: [
+                'הערכות ה-AI משתמשות רק במזונות מה-DB התזונתי שלי; מזון שלא נמצא מדווח כחסר ולא מנוחש',
             ],
         },
     ],
@@ -87,7 +79,7 @@ export const he: PdfCopy = {
             org: 'John Bryce Academy',
             bullets: [
                 'תוכנית Full Stack אינטנסיבית בשילוב AI, כולל RAG pipelines, שרתי MCP, סוכני AI ו-OpenAI API',
-                'דגש על ארכיטקטורה נקייה, Backend בשכבות וניהול state',
+                'מבחן Python REST API (FastAPI, SQLAlchemy, MySQL)',
             ],
         },
     ],
@@ -98,7 +90,10 @@ export const he: PdfCopy = {
             // TODO: confirm the exact Hebrew role titles (descriptive rendering of "Field Intelligence Combat Officer" / "Operations Officer").
             title: 'קצין לוחם באיסוף הקרבי וקצין מבצעים',
             org: 'צה"ל', // ASCII quote (as typed on a Hebrew keyboard) so recruiters' searches for צה"ל match
-            text: 'פיקדתי על מחלקת לוחמים בתנאי לחץ קיצוניים וקיבלתי החלטות קריטיות בזמן אמת. ניהלתי את חדר המבצעים, שמרתי על תקשורת ברורה בכמה ערוצים ונשאתי באחריות מלאה לניהול המשימות.',
+            bullets: [
+                'פיקדתי על צוות איסוף קרבי של 12 לוחמים בשטח: תכנון, החלטות בזמן אמת ודיווחים מבצעיים מדויקים',
+                'ניהלתי חמ"ל של כ-6 חיילים: תקשורת בין כמה ערוצים ומעקב משימות',
+            ],
         },
     ],
 };

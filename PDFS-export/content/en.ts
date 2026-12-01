@@ -24,14 +24,14 @@ export const en: PdfCopy = {
     },
 
     summary:
-        'Full-stack developer (React, TypeScript, Node.js, MySQL, MongoDB) who builds from the architecture down: maps the data flow first, then builds in layers – client, API, DB – and wires AI in through RAG, MCP servers and agents.',
+        'Full Stack developer (React, TypeScript, Node.js, MongoDB, MySQL) and John Bryce graduate. Builds layered REST APIs and wires AI into them as agents and MCP tools. Former IDF combat officer.',
 
     skills: [
-        { label: 'Frontend', items: ['React', 'TypeScript', 'JavaScript', 'Redux', 'React Hook Form', 'Vite', 'HTML/CSS'] },
-        { label: 'Backend', items: ['Node.js', 'Express', 'REST APIs', 'Zod', 'JWT', 'Firebase Auth'] },
-        { label: 'Databases', items: ['MySQL', 'MongoDB', 'Mongoose'] },
-        { label: 'AI & Tooling', items: ['RAG', 'MCP servers', 'AI agents', 'OpenAI API', 'n8n', 'Prompt engineering'] },
-        { label: 'DevOps & Tools', items: ['Docker', 'Git', 'GitHub', 'GitHub Pages', 'Firebase', 'ngrok', 'Postman'] },
+        { label: 'Frontend', items: ['React', 'TypeScript', 'Redux', 'JavaScript', 'HTML', 'CSS'] },
+        { label: 'Backend', items: ['Node.js', 'Express', 'REST APIs', 'Zod', 'JWT', 'Python', 'FastAPI'] },
+        { label: 'Database', items: ['MongoDB', 'Mongoose', 'MySQL', 'SQLAlchemy'] },
+        { label: 'AI', items: ['AI Agents', 'MCP', 'RAG', 'OpenAI API', 'LangChain', 'Claude Code'] },
+        { label: 'Tools', items: ['Docker', 'Git', 'GitHub', 'Firebase', 'Vercel'] },
     ],
 
     languages: { label: 'Languages', items: ['Hebrew (fluent)', 'English (high level)', 'Russian (basic)'] },
@@ -40,42 +40,34 @@ export const en: PdfCopy = {
 
     projects: [
         {
-            id: 'crypto-tracker',
-            description: 'Live crypto price tracker with smart caching and global state management',
-            bullets: [
-                'Built a smart caching system: 2 API calls at boot, 1 poll/min, zero calls on user interaction',
-                'Designed global state management with Redux: every read comes from the store, not the API',
-            ],
-        },
-        {
-            id: 'simple-url-scraper',
-            description: 'URL scraper library, published as an npm package',
-            bullets: [
-                'Built a simple interface for AI agents to call: give it a URL, get back its metadata, headers and links',
-            ],
-        },
-        {
             id: 'vacation-tracker',
-            description: 'Express app with admin CRUD and AI recommendations per destination',
+            description: 'Full Stack vacation app with user/admin roles and AI recommendations per destination',
             bullets: [
-                'Built role-based auth (user/admin) with chained middlewares that gate admin-only CRUD',
-                'Exposed DB queries as MCP tools via express-mcp-handler; AI layer returns structured JSON per destination',
+                'Role-based auth (user/admin) with chained Express middlewares; vacation CRUD routes are admin-only',
+                'Built an MCP server that exposes DB queries as tools, so the AI returns structured JSON recommendations per destination',
             ],
         },
         {
-            id: 'freelance-price-proposal',
-            description: "Claude skill that turns a freelancer's raw notes into a price proposal",
+            id: 'crypto-tracker',
+            description: 'Live crypto price tracker with smart caching and AI buy recommendations',
             bullets: [
-                'Designed it to output a client-ready proposal plus a private list of details the freelancer forgot',
-                'Built it from real proposals gathered from working freelancers; works in any language and profession',
+                'Hit 429 rate-limit errors, read the CoinGecko docs and found the endpoint only refreshes every few minutes; redesigned fetching to 2 calls at boot, 1 poll/min, zero calls on user interaction',
+                'Added an AI buy recommendation per coin through a Node/Express endpoint, so the API key stays on the server',
             ],
         },
         {
             id: 'bax',
-            description: "Chrome extension that reads the page you're on and answers questions about it",
+            description: "AI Chrome extension that reads the page you're on and answers questions about it",
             bullets: [
-                'Built a Cheerio scraper that strips scripts, nav, ads and cookie banners and turns the page into numbered lines',
-                "Wrote the agent loop by hand (not LangChain's createAgent) with two tools: skim_page and read_lines",
+                'Cheerio scraper strips scripts, nav, ads and cookie banners and turns the page into numbered markdown lines',
+                'Hand-wrote the agent loop (no createAgent) with two tools, skim_page and read_lines: it skims first, then reads only the lines it needs',
+            ],
+        },
+        {
+            id: 'macro-tracker',
+            description: 'Personal nutrition tracker (in progress): AI meal logging, macros and intake stats',
+            bullets: [
+                'AI estimates use only foods in my own nutrition DB; a food not found is reported as missing, not guessed',
             ],
         },
     ],
@@ -87,7 +79,7 @@ export const en: PdfCopy = {
             org: 'John Bryce Academy',
             bullets: [
                 'Intensive full-stack program integrated with AI: RAG pipelines, MCP servers, AI agents, OpenAI API',
-                'Emphasis on clean architecture, layered backends and state management',
+                'Python REST API exam (FastAPI, SQLAlchemy, MySQL)',
             ],
         },
     ],
@@ -97,7 +89,10 @@ export const en: PdfCopy = {
             id: 'idf-officer',
             title: 'Field Intelligence Combat Officer & Operations Officer',
             org: 'Israel Defense Forces (IDF)',
-            text: 'Led a platoon of combat soldiers under extreme pressure, making critical calls on the fly. Ran the operations room with clear multi-channel communication and full accountability for task management.',
+            bullets: [
+                'Led a 12-soldier combat intelligence team in the field: planning, real-time decisions and accurate operational reports',
+                'Ran an operations room of about 6 soldiers: multi-channel communication and task tracking',
+            ],
         },
     ],
 };

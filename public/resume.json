@@ -33,8 +33,8 @@
       "startDate": "2023-02",
       "endDate": "2025-02",
       "highlights": [
-        "Field Intelligence Combat Officer: Led a platoon of combat soldiers under extreme pressure, keeping composure and making clear decisions under stress. Maintained situational awareness to make critical calls on the fly, and planned before executing. Gathered intelligence and produced accurate, data-driven operational reports.",
-        "Operations Officer: Ran the operations room, keeping communication clear and efficient across multiple channels. Filed accurate reports, maintained strong interpersonal communication, and took full accountability for task management and high-quality execution."
+        "Field Intelligence Combat Officer: Led a 12-soldier combat intelligence team under extreme pressure, keeping composure and making clear decisions under stress. Maintained situational awareness to make critical calls on the fly, and planned before executing. Gathered intelligence and produced accurate, data-driven operational reports.",
+        "Operations Officer: Ran the operations room (about 6 soldiers), keeping communication clear and efficient across multiple channels. Filed accurate reports, maintained strong interpersonal communication, and took full accountability for task management and high-quality execution."
       ]
     }
   ],
@@ -44,11 +44,13 @@
       "area": "Full Stack & AI Development",
       "studyType": "Full Stack & AI Development Track",
       "startDate": "2026-03",
+      "endDate": "2026-11",
       "summary": "Intensive full-stack program integrated with AI. Driven by a curiosity to understand the underlying architecture of software rather than memorizing syntax.",
       "courses": [
         "React, TypeScript, Node.js/Express, MySQL, MongoDB, Socket.IO, Docker",
         "AI engineering: RAG pipelines, MCP servers, building AI agents, OpenAI API integration",
-        "Emphasis on clean architecture, layered backends, and state management"
+        "Emphasis on clean architecture, layered backends, and state management",
+        "Python REST API exam (FastAPI, SQLAlchemy, MySQL)"
       ]
     }
   ],
@@ -70,14 +72,16 @@
         "Express",
         "REST APIs",
         "Zod validation",
-        "JWT / Firebase Auth"
+        "JWT / Firebase Auth",
+        "Python / FastAPI"
       ]
     },
     {
       "name": "Databases",
       "keywords": [
         "MySQL",
-        "MongoDB (Mongoose)"
+        "MongoDB (Mongoose)",
+        "SQLAlchemy"
       ]
     },
     {
@@ -87,6 +91,7 @@
         "MCP servers",
         "AI agents",
         "OpenAI API",
+        "LangChain",
         "n8n",
         "prompt engineering"
       ]
@@ -105,54 +110,13 @@
   ],
   "projects": [
     {
-      "name": "CryptoTracker",
-      "description": "Live crypto price tracker with a smart caching system: 2 calls at boot, 1 poll/min, zero calls on user interaction",
-      "highlights": [
-        "Global state management with Redux: every read comes from the store, not the API"
-      ],
-      "keywords": [
-        "React",
-        "Redux",
-        "TypeScript",
-        "CoinGecko API",
-        "MCP"
-      ],
-      "url": "https://sherman-crypto-tracker.firebaseapp.com/home",
-      "links": [
-        {
-          "label": "Live",
-          "url": "https://sherman-crypto-tracker.firebaseapp.com/home"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/tomer-sherman/Crypto-Tracker"
-        }
-      ]
-    },
-    {
-      "name": "simple-url-scraper",
-      "type": "npm package",
-      "description": "Published npm library: give it a URL, get back metadata, headers and links — built as a tool for AI agents",
-      "highlights": [],
-      "keywords": [
-        "Node",
-        "TypeScript"
-      ],
-      "url": "https://www.npmjs.com/package/simple-url-scraper",
-      "links": [
-        {
-          "label": "npm",
-          "url": "https://www.npmjs.com/package/simple-url-scraper"
-        }
-      ]
-    },
-    {
       "name": "VacationTracker",
       "description": "Role-based auth (user/admin) with chained middlewares, admin-gated CRUD",
       "highlights": [
         "MCP server (express-mcp-handler) exposing DB queries as tools; AI recommendation layer returning structured JSON per destination"
       ],
       "keywords": [
+        "React",
         "Node",
         "Express 5",
         "TypeScript",
@@ -169,21 +133,57 @@
       ]
     },
     {
-      "name": "freelance-price-proposal",
-      "type": "Claude skill",
-      "description": "A Claude skill that turns a freelancer's raw project notes into a finished, client-ready price proposal, plus a private list of details they forgot to specify",
+      "name": "CryptoTracker",
+      "description": "Live crypto price tracker with a smart caching system: after hitting 429 rate limits, read the CoinGecko docs (the endpoint refreshes every few minutes) and redesigned fetching to 2 calls at boot, 1 poll/min, zero calls on user interaction",
       "highlights": [
-        "Works in any language and profession; built from real proposals gathered from working freelancers"
+        "Global state management with Redux: every read comes from the store, not the API",
+        "AI buy recommendation per coin through a single POST endpoint on a small Node/Express server, so the API key stays on the server"
       ],
       "keywords": [
-        "Markdown skill",
-        "prompt engineering"
+        "React",
+        "Redux",
+        "TypeScript",
+        "CoinGecko API",
+        "Node",
+        "Express"
       ],
-      "url": "https://github.com/tomer-sherman/freelance-price-proposal",
+      "url": "https://crypto-tracker-virid-seven.vercel.app",
       "links": [
         {
+          "label": "Live",
+          "url": "https://crypto-tracker-virid-seven.vercel.app"
+        },
+        {
           "label": "Code",
-          "url": "https://github.com/tomer-sherman/freelance-price-proposal"
+          "url": "https://github.com/tomer-sherman/Crypto-Tracker"
+        }
+      ]
+    },
+    {
+      "name": "MacroTracker",
+      "description": "Personal nutrition tracker (in progress): log meals, track calories, protein, carbs and fat, and see intake stats over time; JWT login",
+      "highlights": [
+        "AI meal estimates grounded in my own nutrition DB: the model only picks matching foods from real DB entries, and a food missing from the DB is reported to the user as missing instead of guessed"
+      ],
+      "keywords": [
+        "React",
+        "Redux",
+        "TypeScript",
+        "Node",
+        "Express 5",
+        "MongoDB (Mongoose)",
+        "OpenAI",
+        "JWT"
+      ],
+      "url": "https://macro-tracker-front.vercel.app",
+      "links": [
+        {
+          "label": "Live",
+          "url": "https://macro-tracker-front.vercel.app"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/tomer-sherman/macro-tracker"
         }
       ]
     },
@@ -206,6 +206,42 @@
         {
           "label": "Code",
           "url": "https://github.com/tomer-sherman/bax"
+        }
+      ]
+    },
+    {
+      "name": "simple-url-scraper",
+      "type": "npm package",
+      "description": "Published npm library: give it a URL, get back metadata, headers and links — built as a tool for AI agents",
+      "highlights": [],
+      "keywords": [
+        "Node",
+        "TypeScript"
+      ],
+      "url": "https://www.npmjs.com/package/simple-url-scraper",
+      "links": [
+        {
+          "label": "npm",
+          "url": "https://www.npmjs.com/package/simple-url-scraper"
+        }
+      ]
+    },
+    {
+      "name": "freelance-price-proposal",
+      "type": "Claude skill",
+      "description": "A Claude skill that turns a freelancer's raw project notes into a finished, client-ready price proposal, plus a private list of details they forgot to specify",
+      "highlights": [
+        "Works in any language and profession; built from real proposals gathered from working freelancers"
+      ],
+      "keywords": [
+        "Markdown skill",
+        "prompt engineering"
+      ],
+      "url": "https://github.com/tomer-sherman/freelance-price-proposal",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/tomer-sherman/freelance-price-proposal"
         }
       ]
     }

@@ -28,10 +28,11 @@ export type PdfCopy = {
     /** Display text for the site's link labels ("Live", "Code", "npm"); unmapped labels are shown as-is. */
     linkLabels: Record<string, string>;
     /** Keyed by the site's project id. Name, stack and links come from the site. */
-    projects: { id: string; description: string; bullets: string[] }[];
+    projects: { id: string; description: string; bullets?: string[] }[];
     /** Keyed by the site's timeline entry id. Dates come from the site. */
     education: { id: string; title: string; org: string; bullets: string[] }[];
-    military: { id: string; title: string; org: string; text: string }[];
+    /** A paragraph (`text`), bullets, or both (paragraph first). */
+    military: { id: string; title: string; org: string; text?: string; bullets?: string[] }[];
 };
 
 function esc(text: string): string {
@@ -121,8 +122,11 @@ function entryHead(title: string, org: string, period: string, dir: PdfCopy['dir
   </div>`;
 }
 
-/** `styles` and `photo` (a data: URL) are inlined, so the page needs no network or file:// access. */
-export function renderHtml(copy: PdfCopy, styles: string, photo: string): string {
+/**
+ * `styles` and the optional `photo` (a data: URL) are inlined, so the page needs no network or file:// access.
+ * The master CV has no photo (ATS / tech-recruiter advice); pass one only for a variant that wants it.
+ */
+export function renderHtml(copy: PdfCopy, styles: string, photo?: string): string {
     const skills = [...copy.skills, copy.languages]
         .map((row) => `<div class="Skill"><dt>${esc(row.label)}:</dt><dd>${dotList(row.items)}</dd></div>`)
         .join('');
@@ -140,7 +144,7 @@ export function renderHtml(copy: PdfCopy, styles: string, photo: string): string
     <span class="Links">${links}</span>
   </div>
   <p class="Stack">${dotList(site.stack)}</p>
-  ${bullets(item.bullets)}
+  ${bullets(item.bullets ?? [])}
 </article>`;
         })
         .join('');
@@ -150,7 +154,11 @@ export function renderHtml(copy: PdfCopy, styles: string, photo: string): string
         .join('');
 
     const military = copy.military
-        .map((item) => `<article>${entryHead(item.title, item.org, formatPeriod(siteEntry(item.id).period, copy), copy.dir)}<p>${esc(item.text)}</p></article>`)
+        .map((item) => {
+            const head = entryHead(item.title, item.org, formatPeriod(siteEntry(item.id).period, copy), copy.dir);
+            const text = item.text ? `<p>${esc(item.text)}</p>` : '';
+            return `<article>${head}${text}${bullets(item.bullets ?? [])}</article>`;
+        })
         .join('');
 
     return `<!doctype html>
@@ -171,12 +179,12 @@ ${styles}
         .map((items) => `<p class="Contact">${items.map((item) => `<span class="Item">${item}</span>`).join('<span class="Dot"> | </span>')}</p>`)
         .join('\n    ')}
   </div>
-  <img class="Photo" src="${photo}" alt="${esc(copy.name)}">
+  ${photo ? `<img class="Photo" src="${photo}" alt="${esc(copy.name)}">` : ''}
 </header>
 <main>
 ${section('summary', copy.headings.summary, `<p>${esc(copy.summary)}</p>`)}
-${section('skills', copy.headings.skills, `<dl>${skills}</dl>`)}
 ${section('projects', copy.headings.projects, projects)}
+${section('skills', copy.headings.skills, `<dl>${skills}</dl>`)}
 ${section('education', copy.headings.education, education)}
 ${section('military', copy.headings.military, military)}
 </main>

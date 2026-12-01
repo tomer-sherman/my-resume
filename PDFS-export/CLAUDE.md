@@ -12,7 +12,7 @@ of the Vite build or the gh-pages deploy (Vite only bundles `src/` + `public/`; 
 - `template.css`: all styling (A4, single column, one accent `--accent`).
 - `generate.ts`: renders both languages, prints them with Puppeteer and checks the output.
 - `fonts/`: static Heebo TTFs (400/500/600/700) + `OFL.txt`. Inlined into the HTML as base64 at print time.
-- Photo: the site avatar `public/<basics.image>` (`pic.jpeg`), inlined the same way; `.Photo` in `template.css`.
+- Photo: none on the master CV (recruiter advice, Dec 2026). `renderHtml` still takes an optional photo data URL for a variant that wants one; `.Photo` in `template.css`.
 - `tsconfig.json`: type-check only: `npx tsc -p PDFS-export`.
 - `Tomer-Sherman-Resume-EN.pdf`, `Tomer-Sherman-Resume-HE.pdf`: output (committed).
 
